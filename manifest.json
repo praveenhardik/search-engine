@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "INPAND Search Engine",
+  "version": "1.0.0",
+  "description": "Adds INPAND as a search engine in Google Chrome with a fast INPAND New Tab search portal and toolbar quick search.",
+  "chrome_settings_overrides": {
+    "search_provider": {
+      "name": "INPAND",
+      "keyword": "inpand",
+      "search_url": "https://www.google.com/search?q={searchTerms}",
+      "suggest_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "favicon_url": "https://www.google.com/favicon.ico",
+      "encoding": "UTF-8",
+      "is_default": true
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "action": {
+    "default_title": "INPAND Search",
+    "default_popup": "popup.html"
+  }
+}

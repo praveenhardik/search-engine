@@ -1,0 +1,20 @@
+{
+  "name": "inpand-search-engine",
+  "version": "1.0.0",
+  "description": "INPAND Search Engine for Google Chrome (Web Portal, OpenSearch Server, and Chrome Extension)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "inpand",
+    "search-engine",
+    "chrome-extension",
+    "opensearch"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

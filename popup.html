@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INPAND Quick Search</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup-body">
+  <div class="popup-container">
+    <div class="popup-header">
+      <div class="popup-brand">
+        <span class="popup-logo">I</span>
+        <span>INPAND Search</span>
+      </div>
+      <span class="popup-tag">Active</span>
+    </div>
+
+    <form id="popupSearchForm" class="popup-form" autocomplete="off">
+      <input
+        type="text"
+        id="popupSearchInput"
+        class="popup-input"
+        placeholder="Search with INPAND..."
+        autofocus
+        aria-label="Quick search query"
+      />
+      <button type="submit" class="popup-submit">Go</button>
+    </form>
+
+    <div class="popup-provider-row">
+      <label for="popupProvider">Engine:</label>
+      <select id="popupProvider" class="provider-select">
+        <option value="google">Google</option>
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="bing">Bing</option>
+        <option value="brave">Brave Search</option>
+        <option value="wikipedia">Wikipedia</option>
+        <option value="youtube">YouTube</option>
+      </select>
+    </div>
+
+    <p class="popup-hint">
+      Tip: Type <strong>inpand</strong> + <kbd>Tab</kbd> in Chrome's address bar to search directly.
+    </p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

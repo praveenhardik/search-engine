@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INPAND Search</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="search" type="application/opensearchdescription+xml" title="INPAND" href="opensearch.xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="newtab-body">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="status-pill">
+        <span class="status-dot"></span>
+        INPAND Engine Ready
+      </span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="setupBtn" class="icon-btn" title="Chrome Search Settings">
+        Chrome Setup
+      </button>
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle Dark/Light Theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <section class="brand-header">
+      <div class="brand-logo" aria-hidden="true">I</div>
+      <div>
+        <h1 class="brand-title">INPAND</h1>
+        <p class="brand-subtitle">Fast, Clean Search for Google Chrome</p>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="INPAND Search">
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Search Categories">
+        <button type="button" class="cat-btn active" data-category="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="cat-btn" data-category="images" role="tab" aria-selected="false">Images</button>
+        <button type="button" class="cat-btn" data-category="videos" role="tab" aria-selected="false">Videos</button>
+        <button type="button" class="cat-btn" data-category="news" role="tab" aria-selected="false">News</button>
+        <button type="button" class="cat-btn" data-category="maps" role="tab" aria-selected="false">Maps</button>
+      </div>
+
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search the web with INPAND..."
+          autofocus
+          aria-label="Search query"
+        />
+        <button type="button" id="clearInputBtn" class="clear-btn hidden" aria-label="Clear search">✕</button>
+        <button type="submit" class="search-submit">Search</button>
+      </form>
+
+      <div class="provider-row">
+        <label for="providerSelect" class="provider-label">Powered by:</label>
+        <select id="providerSelect" class="provider-select" aria-label="Underlying search provider">
+          <option value="google">Google</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="bing">Bing</option>
+          <option value="brave">Brave Search</option>
+          <option value="wikipedia">Wikipedia</option>
+          <option value="youtube">YouTube</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="recent-section" id="recentSection">
+      <div class="section-head">
+        <h2>Recent INPAND Searches</h2>
+        <button type="button" id="clearHistoryBtn" class="text-btn">Clear all</button>
+      </div>
+      <div class="recent-chips" id="recentChips"></div>
+    </section>
+
+    <section class="shortcuts-section" aria-label="Quick Links">
+      <h2>Quick Access</h2>
+      <div class="shortcuts-grid">
+        <a class="shortcut-card" href="https://www.google.com">
+          <span class="shortcut-badge">G</span>
+          <span>Google</span>
+        </a>
+        <a class="shortcut-card" href="https://www.youtube.com">
+          <span class="shortcut-badge">YT</span>
+          <span>YouTube</span>
+        </a>
+        <a class="shortcut-card" href="https://en.wikipedia.org">
+          <span class="shortcut-badge">W</span>
+          <span>Wikipedia</span>
+        </a>
+        <a class="shortcut-card" href="https://github.com">
+          <span class="shortcut-badge">GH</span>
+          <span>GitHub</span>
+        </a>
+        <a class="shortcut-card" href="https://mail.google.com">
+          <span class="shortcut-badge">M</span>
+          <span>Gmail</span>
+        </a>
+        <a class="shortcut-card" href="https://news.google.com">
+          <span class="shortcut-badge">N</span>
+          <span>News</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="setupModal" class="setup-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add INPAND to Google Chrome</h3>
+        <button type="button" id="closeModalBtn" class="clear-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>You can use <strong>INPAND</strong> either as an unpacked Chrome Extension or by adding it in Chrome Site Search:</p>
+        <ol class="setup-steps">
+          <li>
+            Open <code>chrome://settings/searchEngines</code> in a new tab:
+            <button type="button" class="copy-btn" data-copy="chrome://settings/searchEngines">Copy URL</button>
+          </li>
+          <li>
+            Under <em>Site search</em> click <strong>Add</strong> and enter:
+            <div class="code-line">
+              <span>Name:</span> <code>INPAND</code>
+            </div>
+            <div class="code-line">
+              <span>Shortcut:</span> <code>inpand</code>
+            </div>
+            <div class="code-line">
+              <span>URL:</span> <code id="chromeSearchUrlCode">https://www.google.com/search?q=%s</code>
+              <button type="button" id="copySearchUrlBtn" class="copy-btn" data-copy="https://www.google.com/search?q=%s">Copy</button>
+            </div>
+          </li>
+          <li>Click <strong>Save</strong> and choose <strong>⋮ → Make default</strong> if desired.</li>
+        </ol>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="search.js"></script>
+</body>
+</html>
